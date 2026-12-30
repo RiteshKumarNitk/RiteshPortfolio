@@ -176,7 +176,7 @@ export default function Archive({ onOpen, searchQuery = "", onSearchChange }) {
                   <span className="archive__row-type">{project.type}</span>
                   <div className="archive__row-right">
                     <span className="archive__row-year">{project.year}</span>
-                    {project.githubUrl && (
+                    {project.githubUrl && project.visibility !== "private" && (
                       <a
                         href={project.githubUrl}
                         target="_blank"

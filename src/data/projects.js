@@ -30,6 +30,11 @@ export const projects = [
       "Citizen complaints arrived through scattered channels: phone calls, letters, walk-ins, and informal notes. Nothing was tracked, ownership was unclear, and departments had no shared view of pending work.",
     system:
       "A single complaint lifecycle with unique IDs, category routing, department assignment, and status tracking. Role-based views for citizens, staff, and administrators, with escalation rules when issues stall.",
+    contributions: [
+      "Engineered end-to-end complaint submission, department routing, and SLA escalation workflows across citizen app and admin panel.",
+      "Implemented SQL Server stored procedures and query optimizations to keep district-wide complaint queues fast.",
+      "Built role-based access control (RBAC) separating citizen, department staff, and district administrator views.",
+    ],
     compare: {
       before: ["Phone calls", "Letters", "Walk-ins", "Informal notes"],
       after: ["One workflow, one database", "Every issue tracked end to end", "Every status visible to citizens"],
@@ -90,6 +95,11 @@ export const projects = [
       "Independent cafes lose margin and speed across fragmented billing tools, manual menu updates, and uncoordinated kitchen-to-counter handoffs.",
     system:
       "Next.js 16 App Router + React 19 frontend, NextAuth authentication, Prisma 7 + PostgreSQL data layer, Recharts revenue analytics, QR/barcode generation, and Cloudinary media storage.",
+    contributions: [
+      "Built Next.js 16 + React 19 POS billing, kitchen order queue, Recharts revenue dashboard, and customer QR ordering (`billing-web` + `cafeos-app`).",
+      "Implemented cafe onboarding workflow with CSV/Excel bulk menu import, starter templates, set-password links, and superadmin follow-up tracking.",
+      "Integrated Prisma 7 + PostgreSQL persistence, GST-compliant invoicing with embedded UPI IDs, and Razorpay checkout hooks.",
+    ],
     compare: {
       before: ["Separate POS & ordering tools", "Manual menu re-entry", "Paper kitchen tickets"],
       after: ["Unified POS + QR customer app", "CSV / Excel menu import", "Live kitchen queue & GST bills"],
@@ -151,6 +161,11 @@ export const projects = [
       "Exposed phone numbers on dashboards compromise owner privacy, while app-only parking solutions fail because passersby will not download an app just to send a 10-second alert.",
     system:
       "Single deployable Next.js 15 App Router + Prisma 6 + PostgreSQL 17 service with Better Auth cookies for web, Bearer tokens for Flutter, Google OAuth, and Docker + Nginx containerization.",
+    contributions: [
+      "Designed zero-PII public QR contact endpoints (`/v/<publicToken>` → IP rate-limited `/api/public/*`) so visitors reach owners without seeing phone/email.",
+      "Implemented Better Auth dual-client authentication (session cookies for Next.js RSC dashboard + Bearer tokens for Flutter Google Play app).",
+      "Containerized deployment with Docker + Nginx and automated Playwright unit, integration, and QR scan test suites.",
+    ],
     compare: {
       before: ["Exposed phone numbers on glass", "App-download friction for visitors", "Spam risk"],
       after: ["Zero exposed phone/email", "Browser-ready QR scan in 2 sec", "IP rate-limited private alerts"],
@@ -212,6 +227,11 @@ export const projects = [
       "Fragmented local bike rentals had no unified marketplace, no community layer, and zero emergency response workflows for touring riders.",
     system:
       "Next.js 16 web + shared REST API + Flutter mobile apps for Riders and Service Providers, verified with 610+ Vitest tests and `flutter analyze`.",
+    contributions: [
+      "Architected a Turborepo monorepo unifying Next.js 16 web (`bikie.app`), shared REST API contracts (`openapi:generate`), and Flutter mobile (`v12.0.8+20`).",
+      "Built motorcycle rental marketplace, community Rides & Ride Rooms chat, and Service Provider partner workflows.",
+      "Implemented staged live-GPS Red & Amber SOS emergency flows alongside 610+ Vitest backend service tests.",
+    ],
     features: [
       {
         n: "01",
@@ -248,7 +268,7 @@ export const projects = [
     category: "web-saas",
     source: "github",
     year: "2026",
-    featured: true,
+    featured: false,
     accent: "#0D9488",
     screenshot: "/projects/nivara.png",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Better Auth", "Flutter"],
@@ -308,7 +328,7 @@ export const projects = [
     category: "web-saas",
     source: "github",
     year: "2026",
-    featured: true,
+    featured: false,
     accent: "#D97706",
     screenshot: "/projects/ricevent.png",
     stack: ["Next.js 15", "Neon Postgres", "Prisma 7.8", "NextAuth v5"],
@@ -368,7 +388,7 @@ export const projects = [
     category: "govtech",
     source: "enterprise",
     year: "2023–25",
-    featured: true,
+    featured: false,
     accent: "#0F6CBD",
     stack: ["Ionic", "Capacitor", "Angular", "ASP.NET Core"],
     tagline: "CITY SERVICES, IN YOUR POCKET.",
@@ -384,6 +404,10 @@ export const projects = [
       "Each civic service lived on a different portal or required an office visit, and every service re-verified identity from scratch.",
     system:
       "Ionic + Capacitor + Angular client communicating with ASP.NET Core REST APIs and SQL Server with eKYC + role-based access control.",
+    contributions: [
+      "Built cross-platform Ionic + Capacitor + Angular citizen workflows connected to ASP.NET Core Web APIs.",
+      "Implemented official and citizen eKYC digital verification flows eliminating repeated manual paperwork.",
+    ],
     compare: {
       before: ["Separate portals per service", "Repeated paperwork", "No tracking after submission"],
       after: ["One app, one identity", "eKYC-verified login", "Live status for every request"],
@@ -441,6 +465,11 @@ export const projects = [
       "Infrastructure data was locked in static drawings with no spatial search or live layer filtering across departments.",
     system:
       "React + interactive Map SDK frontend backed by ASP.NET Core APIs and spatial SQL Server queries organized by department layers.",
+    contributions: [
+      "Integrated interactive GIS map layers (roads, water lines, street lights, properties) with ASP.NET Core spatial APIs.",
+      "Built road information management workflows (RIMS) and attribute search replacing static CAD drawings.",
+      "Optimized spatial SQL Server queries for responsive multi-layer map rendering across zones.",
+    ],
     compare: {
       before: ["Static CAD drawings", "Data locked in files", "No spatial search"],
       after: ["Live map of assets", "Queryable records", "Department layers, always current"],
@@ -482,7 +511,7 @@ export const projects = [
     category: "web-saas",
     source: "github",
     year: "2025–26",
-    featured: true,
+    featured: false,
     accent: "#4F46E5",
     screenshot: "/projects/convertertool.png",
     stack: ["React 18", "TypeScript", "PDF.js", "Tesseract OCR", "TF.js"],
@@ -1619,7 +1648,7 @@ export const projects = [
     category: "web-saas",
     source: "github",
     year: "2026",
-    featured: true,
+    featured: false,
     accent: "#0F766E",
     screenshot: "/projects/dainandini.png",
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind v4", "JSON CMS"],
@@ -1679,42 +1708,56 @@ export const projects = [
   {
     id: "ankur",
     index: "32",
-    title: "ANKUR",
-    type: "Application · Private Repo",
-    category: "web-saas",
+    title: "ANKUR (अंकुर)",
+    type: "Kids Learning · Flutter & Android TV",
+    category: "mobile-ai",
     source: "github",
     visibility: "private",
     year: "2026",
     featured: false,
     accent: "#15803D",
-    stack: ["Private Repo", "Application"],
+    stack: ["Flutter", "Dart", "Android TV", "Offline-First", "English & Hindi"],
     githubUrl: "https://github.com/RiteshKumarNitk/Ankur",
-    tagline: "ANKUR PROJECT (PRIVATE REPO).",
+    liveUrl: "https://iptl-ashen.vercel.app/apps/ankur",
+    tagline: "CALM BILINGUAL LEARNING FOR AGES 0 TO 8.",
     description:
-      "Private GitHub repository (`Ankur`) under `RiteshKumarNitk`.",
+      "Fully offline bilingual (English & Hindi) learning and play app for Android phones, tablets, and Android TV — with zero ads, zero internet permissions, and Google Play Families compliance.",
     whyBuilt:
-      "Built as a dedicated private software project.",
+      "Children's mobile apps frequently bombard young kids with ads, addictive loops, and third-party tracking SDKs. Ankur was built as a completely offline, parent-controlled learning space from high-contrast baby cards up to age 8.",
     howItWorks:
-      "Hosted privately at `github.com/RiteshKumarNitk/Ankur` — live walkthrough available upon request.",
+      "All child profiles (up to 6), daily time limits (35-day rolling history), bedtime schedules, saved drawings, and device TTS story read-alouds run strictly in private on-device storage with zero network requests. Parents access settings and on-device baby-card PDF export behind an adult gate.",
     overview:
-      "Private repository (`Ankur`) under `RiteshKumarNitk`.",
+      "Published product profile (`com.innovatex.ankur`) designed for Google Play's Families Policy, DPDP Act 2023, COPPA, and GDPR-K with zero personal data collection.",
     problem:
-      "Source code kept private for project confidentiality.",
+      "Ad-supported kids apps expose children to tracking SDKs and unmoderated screen time.",
     system:
-      "Private GitHub repository (`RiteshKumarNitk/Ankur`).",
+      "Offline-first Flutter app (`Android`, `Tablets`, `Android TV`) using local private storage, device TTS voices, and on-device PDF card generation.",
+    contributions: [
+      "Engineered strictly zero-network, zero-tracking Flutter architecture compliant with Google Play Families, DPDP 2023, and COPPA.",
+      "Implemented up to 6 local child profiles with 35-day rolling daily time limits, bedtime mode, adult-gated parent zone, and local PDF baby cards.",
+      "Built bilingual English & Hindi content progression using on-device text-to-speech with zero internet dependency.",
+    ],
     features: [
       {
         n: "01",
-        title: "PRIVATE REPOSITORY",
-        line: "Walkthrough available on request.",
-        desc: "Details and live demo available during interviews.",
+        title: "ZERO-DATA OFFLINE DESIGN",
+        line: "No accounts, ads, or internet permission.",
+        desc: "Everything — stories, drawings, 6 child profiles, and TTS read-aloud — stays strictly on the device.",
+      },
+      {
+        n: "02",
+        title: "PARENT CONTROLS & BEDTIME",
+        line: "Adult-gated limits & PDF cards.",
+        desc: "Daily screen-time limits, bedtime dim mode, and on-device printable baby-card PDF generation.",
       },
     ],
     tech: [
-      { group: "VISIBILITY", items: "PRIVATE GITHUB REPOSITORY" },
+      { group: "MOBILE & TV", items: "FLUTTER · DART · ANDROID PHONES, TABLETS & TV" },
+      { group: "PRIVACY", items: "100% OFFLINE · ZERO TRACKING · DPDP / COPPA READY" },
+      { group: "PRODUCT PAGE", items: "IPTL-ASHEN.VERCEL.APP/APPS/ANKUR" },
     ],
     outcome:
-      "Available for private walkthrough upon request.",
+      "Documented product profile live at iptl-ashen.vercel.app/apps/ankur; source hosted in a private repository.",
   },
   {
     id: "chrome-extensions",

@@ -99,7 +99,7 @@ export default function CaseStudy({ project, onClose, onNext, onSelect }) {
                   GOOGLE PLAY ↗
                 </a>
               )}
-              {project.githubUrl && (
+              {project.githubUrl && project.visibility !== "private" && (
                 <a
                   href={project.githubUrl}
                   target="_blank"

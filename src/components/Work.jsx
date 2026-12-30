@@ -135,7 +135,7 @@ export default function Work({ onOpen }) {
                     </a>
                   )}
 
-                  {project.githubUrl && (
+                  {project.githubUrl && project.visibility !== "private" && (
                     <a
                       href={project.githubUrl}
                       target="_blank"

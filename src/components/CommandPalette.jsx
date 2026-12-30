@@ -89,7 +89,8 @@ export default function CommandPalette({
     }));
 
     if (!q) {
-      return [...projectItems.slice(0, 6), ...quickActions];
+      const featuredIds = new Set(projects.filter((p) => p.featured).map((p) => p.id));
+      return [...projectItems.filter((item) => featuredIds.has(item.id)), ...quickActions];
     }
 
     const matchedProjects = projectItems.filter((item) => item.searchText.includes(q));

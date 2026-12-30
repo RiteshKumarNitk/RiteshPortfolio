@@ -575,11 +575,14 @@ function LudoVisual() {
 function PrivateRepoVisual({ id }) {
   const project = getProject(id);
   const isGame = project?.category === "games";
+  const barLabel = project?.liveUrl
+    ? project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : `private-repo / ${project?.id}`;
   return (
     <div className="visual visual--dark-app">
       <BrowserChrome
-        url={(project?.githubUrl || "github.com/RiteshKumarNitk").replace(/^https?:\/\//, "")}
-        badge={isGame ? "PRIVATE GAME" : "PRIVATE REPO"}
+        url={barLabel}
+        badge={isGame ? "PRIVATE GAME" : project?.liveUrl ? "MOBILE APP" : "PRIVATE REPO"}
         dark
       />
       <div className="gh-bikie">
