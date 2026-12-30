@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { projects, getProject } from "../data/projects.js";
+import { useEffect, useState } from "react";
+import { projects } from "../data/projects.js";
 import ProjectVisual from "./ProjectVisual.jsx";
 import Reveal from "./Reveal.jsx";
 import { ArrowRight, Close } from "./icons.jsx";
@@ -10,38 +10,109 @@ function nextProjectTitle(id) {
   return next.title;
 }
 
-export default function CaseStudy({ project, onClose, onNext }) {
-  useEffect(() => {
-    const html = document.documentElement;
-    const prevOverflow = html.style.overflow;
-    html.style.overflow = "hidden";
-    window.scrollTo(0, 0);
+export default function CaseStudy({ project, onClose, onNext, onSelect }) {
+  const [copied, setCopied] = useState(false);
 
+  useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => {
-      html.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [project.id, onClose]);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
-  const idx = project.index;
+  const copyShareLink = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#project/${project.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.hash = `project/${project.id}`;
+    }
+  };
 
   return (
-    <div className="case-study" role="dialog" aria-modal="true" aria-label={`${project.title} — case study`}>
+    <div className="case-study" role="region" aria-label={`${project.title} — case study`}>
       <header className="cs-nav">
         <button type="button" className="text-link cs-nav__back" onClick={onClose} data-cursor="open">
           <Close size={15} />
           BACK TO WORK
         </button>
-        <span className="cs-nav__brand">RITESH®</span>
+
+        <div className="cs-nav__actions">
+          <select
+            className="cs-nav__select"
+            aria-label="Switch project"
+            value={project.id}
+            onChange={(e) => onSelect(e.target.value)}
+          >
+            {projects.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.index} — {p.title}
+              </option>
+            ))}
+          </select>
+
+          <button type="button" className="cs-nav__share" onClick={copyShareLink}>
+            {copied ? "LINK COPIED ✓" : "COPY SHARE LINK"}
+          </button>
+        </div>
       </header>
 
       <div className="cs-hero">
-        <p className="cs-meta eyebrow">{idx} — {project.type.toUpperCase()} — {project.year}</p>
+        <p className="cs-meta eyebrow">
+          {project.index} — {project.type.toUpperCase()} — {project.year}
+          {project.source === "github" ? " — GITHUB" : " — JDA ENTERPRISE"}
+        </p>
         <h2 className="cs-tagline cs-reveal">{project.tagline}</h2>
+
+        {(project.liveUrl || project.playStoreUrl || project.githubUrl || project.stack) && (
+          <div className="cs-hero__bar">
+            {project.stack && (
+              <div className="project-tags">
+                {project.stack.map((tag) => (
+                  <span className="project-tag" key={tag}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+            <div className="cs-hero__links">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cs-pill cs-pill--primary"
+                >
+                  LIVE SITE ↗
+                </a>
+              )}
+              {project.playStoreUrl && (
+                <a
+                  href={project.playStoreUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cs-pill"
+                >
+                  GOOGLE PLAY ↗
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cs-pill"
+                >
+                  VIEW ON GITHUB ↗
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+
         <div className="cs-visual cs-reveal cs-reveal--delay">
           <ProjectVisual id={project.id} />
         </div>
@@ -54,6 +125,28 @@ export default function CaseStudy({ project, onClose, onNext }) {
             <p className="cs-statement">{project.overview}</p>
           </section>
         </Reveal>
+
+        {project.whyBuilt && (
+          <Reveal>
+            <section className="cs-section">
+              <span className="cs-label">WHY WE BUILT IT</span>
+              <div className="cs-content">
+                <p>{project.whyBuilt}</p>
+              </div>
+            </section>
+          </Reveal>
+        )}
+
+        {project.howItWorks && (
+          <Reveal>
+            <section className="cs-section">
+              <span className="cs-label">HOW IT WORKS</span>
+              <div className="cs-content">
+                <p>{project.howItWorks}</p>
+              </div>
+            </section>
+          </Reveal>
+        )}
 
         <Reveal>
           <section className="cs-section cs-problem">
@@ -89,12 +182,93 @@ export default function CaseStudy({ project, onClose, onNext }) {
 
         <Reveal>
           <section className="cs-section cs-system">
-            <span className="cs-label">THE SYSTEM</span>
+            <span className="cs-label">ARCHITECTURE</span>
             <div className="cs-content">
               <p>{project.system}</p>
             </div>
           </section>
         </Reveal>
+
+        {project.contributions && project.contributions.length > 0 && (
+          <Reveal>
+            <section className="cs-section">
+              <span className="cs-label">TECHNICAL CONTRIBUTIONS</span>
+              <ul className="cs-contrib-list">
+                {project.contributions.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          </Reveal>
+        )}
+
+        {project.scopeStatus && project.scopeStatus.length > 0 && (
+          <Reveal>
+            <section className="cs-section">
+              <span className="cs-label">VERIFIED SCOPE</span>
+              <div className="cs-scope-list">
+                {project.scopeStatus.map((row) => (
+                  <div className="cs-scope-row" key={row.label}>
+                    <span
+                      className={`cs-scope-badge ${
+                        row.label.includes("FULLY")
+                          ? "cs-scope-badge--ok"
+                          : row.label.includes("PRE-LAUNCH") || row.label.includes("UI") || row.label.includes("NOT IN")
+                            ? "cs-scope-badge--demo"
+                            : "cs-scope-badge--partial"
+                      }`}
+                    >
+                      {row.label}
+                    </span>
+                    <p>{row.text}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        )}
+
+        {project.gallery && project.gallery.length > 0 && (
+          <Reveal>
+            <section className="cs-section">
+              <span className="cs-label">LIVE SCREENSHOTS</span>
+              <div className="cs-gallery">
+                {project.gallery.map((item) => (
+                  <figure className="cs-gallery__item" key={item.src}>
+                    <img src={item.src} alt={item.caption} loading="lazy" />
+                    <figcaption>{item.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        )}
+
+        {project.id === "jdaservices" && (
+          <Reveal>
+            <section className="cs-section">
+              <span className="cs-label">LIVE PORTALS</span>
+              <div className="cs-gallery">
+                <figure className="cs-gallery__item">
+                  <img
+                    src="/projects/jdaservices.png"
+                    alt="JDA Online Service Application 6-step portal"
+                    loading="lazy"
+                  />
+                  <figcaption>JDASERVICES — 6-Step Citizen Application Portal (jdaservices.vercel.app)</figcaption>
+                </figure>
+                <figure className="cs-gallery__item">
+                  <img
+                    src="/projects/jdajaipur.png"
+                    alt="JDA Jaipur bilingual infrastructure project brief"
+                    loading="lazy"
+                  />
+                  <figcaption>JDAJAIPUR — Public Infrastructure Brief Showcase (jdajaipur.vercel.app)</figcaption>
+                </figure>
+              </div>
+            </section>
+          </Reveal>
+        )}
 
         <Reveal>
           <section className="cs-section cs-features">

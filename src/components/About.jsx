@@ -1,14 +1,21 @@
 import Reveal from "./Reveal.jsx";
 
+const EXPERIENCE_POINTS = [
+  "Implemented eKYC verification workflows for JDA officials across web portals and mobile applications, streamlining digital verification and approval processes.",
+  "Developed GIS-based infrastructure management solutions, including road information management systems (RIMS) and interactive mapping integrations.",
+  "Built RESTful APIs, optimized SQL queries and stored procedures, and implemented role-based access control (RBAC) to improve performance, security, and data management.",
+  "Delivered citizen & official platforms including Samadhan Portal, JDA Mobile App, FIMS, Officers Dashboard, TreeGo, Scheme Transfer, Guard Attendance, and JDA Website Maintenance & Showcase Pages.",
+];
+
 const EDUCATION = [
   ["MCA", "NIT Karnataka (NITK), Surathkal", "2021"],
   ["BCA", "University Maharaja College, Jaipur", "2018"],
 ];
 
 const ACHIEVEMENTS = [
-  "1st place — coding challenge, Udgam Tech Fest (2019)",
-  "Team Leader, Media & Coverage — IGNITE'19 All India MCA Meet, trophy winner",
-  "Participant — Techno Milenge Tech Fest, Manipal Institute of Technology",
+  "1st Place — Coding Challenge, Udgam Tech Fest (2019)",
+  "Team Leader, Media & Coverage — IGNITE'19 (All India MCA Meet)",
+  "Participant — Techno Milenge, Manipal Institute of Technology",
 ];
 
 export default function About() {
@@ -28,16 +35,15 @@ export default function About() {
         <div className="about__body">
           <Reveal delay={80} className="about__story">
             <p>
-              I've spent the last four years building enterprise and government
-              platforms at E-Connect India — citizen portals, mobile apps, GIS
-              systems, and the operations platforms behind them. More than ten
-              production applications, serving 10,000+ citizens across Jaipur.
+              I'm a Full Stack Software Engineer with 4.5+ years of experience
+              building enterprise web and mobile applications using C#, ASP.NET
+              Core, ASP.NET MVC, React.js, Angular, Next.js, and SQL Server.
             </p>
             <p>
-              The through-line is always the same: find the real problem, then
-              build the simplest thing that solves it properly. Government work
-              taught me that systems live or die on clarity — roles, workflows,
-              and records that everyone can trust.
+              At E Connect Pvt. Ltd. Solution, I've built mission-critical
+              platforms for the Jaipur Development Authority (JDA) alongside
+              independent full-stack and mobile products — focused on clean
+              REST APIs, database query optimization, RBAC, and GIS integration.
             </p>
             <p className="about__sign">— RITESH</p>
           </Reveal>
@@ -45,24 +51,41 @@ export default function About() {
           <Reveal delay={140} className="about__meta">
             <div className="about__meta-row">
               <span>ROLE</span>
-              <strong>FULL-STACK SOFTWARE ENGINEER</strong>
+              <strong>SOFTWARE DEVELOPMENT ENGINEER</strong>
             </div>
             <div className="about__meta-row">
-              <span>FOCUS</span>
-              <strong>GOVTECH · ENTERPRISE · MOBILE</strong>
+              <span>EXPERIENCE</span>
+              <strong>4.5+ YEARS · APR 2022 – PRESENT</strong>
+            </div>
+            <div className="about__meta-row">
+              <span>COMPANY</span>
+              <strong>E CONNECT PVT. LTD. SOLUTION</strong>
             </div>
             <div className="about__meta-row">
               <span>LOCATION</span>
               <strong>JAIPUR, INDIA</strong>
             </div>
-            <div className="about__meta-row">
-              <span>PRINCIPLE</span>
-              <strong>SIMPLEST THING THAT WORKS</strong>
-            </div>
           </Reveal>
         </div>
 
-        <Reveal delay={80} className="about__cv">
+        <Reveal delay={80} className="about__exp">
+          <div className="about__exp-head">
+            <div>
+              <span className="about__cv-label">WORK EXPERIENCE</span>
+              <h3 className="about__exp-role">
+                Software Development Engineer — E Connect Pvt. Ltd. Solution
+              </h3>
+            </div>
+            <span className="about__exp-period">APR 2022 – PRESENT · PROJECTS FOR JDA</span>
+          </div>
+          <ul className="about__exp-list">
+            {EXPERIENCE_POINTS.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={100} className="about__cv">
           <div className="about__cv-col">
             <span className="about__cv-label">EDUCATION</span>
             {EDUCATION.map(([degree, school, year]) => (

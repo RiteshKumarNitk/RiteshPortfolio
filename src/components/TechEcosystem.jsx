@@ -4,9 +4,10 @@ import Reveal from "./Reveal.jsx";
 
 /**
  * The dark "technical core" section. Floating technology nodes drift subtly
- * with cursor movement (depth-based parallax, desktop only).
+ * with cursor movement (depth-based parallax, desktop only) and filter
+ * matching projects on click.
  */
-export default function TechEcosystem() {
+export default function TechEcosystem({ onSelectTech }) {
   const fieldRef = useRef(null);
 
   useEffect(() => {
@@ -50,9 +51,12 @@ export default function TechEcosystem() {
       <div className="tech__glow" aria-hidden="true" />
       <div className="section__inner">
         <Reveal variant="mask">
-          <div className="section-head">
-            <span className="eyebrow eyebrow--on-dark">TECHNOLOGY ECOSYSTEM</span>
-            <h2 className="section-headline section-headline--on-dark">THE TECHNICAL CORE.</h2>
+          <div className="section-head section-head--work">
+            <div>
+              <span className="eyebrow eyebrow--on-dark">TECHNOLOGY ECOSYSTEM</span>
+              <h2 className="section-headline section-headline--on-dark">THE TECHNICAL CORE.</h2>
+            </div>
+            <span className="tech__hint">CLICK ANY STACK TO FILTER PROJECTS ↓</span>
           </div>
         </Reveal>
 
@@ -65,14 +69,17 @@ export default function TechEcosystem() {
               </h3>
               <div className="tech__chips">
                 {group.items.map((item) => (
-                  <span
+                  <button
+                    type="button"
                     className="tech__chip"
                     key={item.name}
                     data-depth={item.depth}
                     style={{ "--depth": item.depth }}
+                    onClick={() => onSelectTech?.(item.name)}
+                    title={`Filter projects using ${item.name}`}
                   >
                     {item.name}
-                  </span>
+                  </button>
                 ))}
               </div>
             </div>

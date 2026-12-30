@@ -3,10 +3,11 @@ import { useEffect, useState } from "react";
 const LINKS = [
   ["Work", "work"],
   ["About", "about"],
+  ["Archive", "archive"],
   ["Contact", "contact"],
 ];
 
-export default function Nav({ onNavigate }) {
+export default function Nav({ onNavigate, onOpenPalette, onOpenResume }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -43,6 +44,21 @@ export default function Nav({ onNavigate }) {
               {label}
             </a>
           ))}
+          <button
+            type="button"
+            className="nav__link nav__resume"
+            onClick={onOpenResume}
+          >
+            Resume
+          </button>
+          <button
+            type="button"
+            className="nav__cmd"
+            onClick={onOpenPalette}
+            aria-label="Open quick project launcher"
+          >
+            ⌘K
+          </button>
         </nav>
       </div>
     </header>

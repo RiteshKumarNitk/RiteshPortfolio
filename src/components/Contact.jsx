@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal.jsx";
 import { ArrowRight } from "./icons.jsx";
 
@@ -6,8 +6,9 @@ const EMAIL = "riteshkumar.nitk21@gmail.com";
 const PHONE = "+91 89468 87702";
 const PHONE_HREF = "tel:+918946887702";
 
-export default function Contact() {
+export default function Contact({ onOpenResume }) {
   const ctaRef = useRef(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const el = ctaRef.current;
@@ -31,12 +32,22 @@ export default function Contact() {
     };
   }, []);
 
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
   return (
     <section className="contact" id="contact">
       <div className="contact__noise" aria-hidden="true" />
       <div className="section__inner">
         <Reveal variant="mask">
-          <p className="contact__eyebrow">HAVE A PROJECT IN MIND?</p>
+          <p className="contact__eyebrow">HAVE A PROJECT OR ROLE IN MIND?</p>
           <h2 className="contact__headline">
             HAVE SOMETHING
             <br />
@@ -60,11 +71,17 @@ export default function Contact() {
             <a className="contact__mail" href={`mailto:${EMAIL}`}>
               {EMAIL}
             </a>
+            <button type="button" className="contact__pill" onClick={copyEmail}>
+              {copied ? "COPIED ✓" : "COPY EMAIL"}
+            </button>
             <a className="contact__phone" href={PHONE_HREF}>
               {PHONE}
             </a>
           </div>
           <div className="contact__socials">
+            <button type="button" className="contact__social" onClick={onOpenResume}>
+              RESUME / PDF ↗
+            </button>
             <a
               href="https://www.linkedin.com/in/ritesh-kumar-nitk"
               target="_blank"
@@ -87,12 +104,16 @@ export default function Contact() {
 
       <footer className="footer">
         <div className="section__inner footer__inner">
-          <span>© 2026 RITESH</span>
-          <span>DESIGNED &amp; BUILT BY RITESH</span>
-          <a href="#top" className="footer__top" onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}>
+          <span>© 2026 RITESH KUMAR</span>
+          <span>JAIPUR · NITK MCA &apos;21</span>
+          <a
+            href="#top"
+            className="footer__top"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
             BACK TO TOP ↑
           </a>
         </div>

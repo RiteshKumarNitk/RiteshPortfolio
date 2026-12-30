@@ -1,26 +1,44 @@
+import { getProject } from "../data/projects.js";
+
 /**
- * Stylized product visuals — every project gets its own composition:
- * samadhan  → grievance admin dashboard (saffron)
- * jda-mobile→ citizen services on two phones (blue)
- * fims      → mortgage case dashboard (purple)
- * gis       → infrastructure map with layers (teal)
- * scheme    → transfer workflow records (amber)
- * treego    → geo-tagged plantation map + records (green)
- * ekyc      → identity verification panel (indigo)
- * officers  → KPI dashboard (slate)
- * rims      → records search system (rust)
- * treeguard → service request records (green)
+ * Product visuals:
+ * - Deployed web apps render ACTUAL captured browser screenshots (`project.screenshot`).
+ * - Internal JDA systems & mobile/monorepo apps render clean architecture UI previews.
  */
 
-function BrowserChrome({ url }) {
+function BrowserChrome({ url, badge, dark = false }) {
   return (
-    <div className="visual__chrome">
+    <div className={`visual__chrome ${dark ? "visual__chrome--dark" : ""}`}>
       <span className="visual__dots" aria-hidden="true">
         <i />
         <i />
         <i />
       </span>
       <span className="visual__url">{url}</span>
+      {badge && <span className="visual__badge">{badge}</span>}
+    </div>
+  );
+}
+
+function ScreenshotVisual({ project }) {
+  const isPlay = project.screenshot === "/projects/snapideas.png";
+  const displayUrl = isPlay
+    ? "play.google.com/store/apps/snapideas"
+    : (project.liveUrl || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return (
+    <div className="visual visual--screenshot">
+      <BrowserChrome
+        url={displayUrl || project.title.toLowerCase()}
+        badge={isPlay ? "GOOGLE PLAY" : "LIVE SCREENSHOT"}
+      />
+      <div className="visual__shot-wrap">
+        <img
+          src={project.screenshot}
+          alt={`${project.title} live application screenshot`}
+          className="visual__shot-img"
+          loading="lazy"
+        />
+      </div>
     </div>
   );
 }
@@ -34,7 +52,7 @@ function SamadhanVisual() {
   ];
   return (
     <div className="visual visual--samadhan">
-      <BrowserChrome url="samadhan.gov.in/dashboard" />
+      <BrowserChrome url="samadhan.gov.in/dashboard" badge="JDA SYSTEM" />
       <div className="samadhan">
         <div className="samadhan__side">
           <div className="samadhan__brand">◆ SAMADHAN</div>
@@ -89,12 +107,10 @@ function SamadhanVisual() {
   );
 }
 
-/* ---------- Generic records dashboard (reused across internal systems) ---------- */
-
-function RecordsVisual({ url, brand, accent, tabs, kpis, rows, activeTab = 0 }) {
+function RecordsVisual({ url, brand, accent, tabs, kpis, rows, activeTab = 0, badge = "SYSTEM PREVIEW" }) {
   return (
     <div className="visual visual--records" style={{ "--visual-accent": accent }}>
-      <BrowserChrome url={url} />
+      <BrowserChrome url={url} badge={badge} />
       <div className="records">
         <div className="records__side">
           <div className="records__brand" style={{ color: accent }}>
@@ -145,6 +161,7 @@ function FimsVisual() {
       url="fims.gov.in/cases"
       brand="◆ FIMS"
       accent="#8A5CF6"
+      badge="JDA SYSTEM"
       tabs={["Dashboard", "Cases", "Valuations", "Repayments", "Reports"]}
       activeTab={1}
       kpis={[["48", "OPEN CASES"], ["₹2.4Cr", "SANCTIONED"], ["12", "PENDING VALUATION"]]}
@@ -158,38 +175,20 @@ function FimsVisual() {
   );
 }
 
-function SchemeVisual() {
-  return (
-    <RecordsVisual
-      url="jda.gov.in/scheme-transfers"
-      brand="◆ SCHEME TRANSFER"
-      accent="#D97706"
-      tabs={["Requests", "Approvals", "Zones", "Audit"]}
-      activeTab={0}
-      kpis={[["31", "PENDING"], ["128", "APPROVED"], ["9", "IN REVIEW"]]}
-      rows={[
-        ["TRF-1088", "Allotment transfer — Zone A → C", "IN REVIEW"],
-        ["TRF-1082", "Beneficiary transfer — Bapu Nagar", "APPROVED"],
-        ["TRF-1075", "Scheme record migration — Zone B", "PENDING"],
-        ["TRF-1069", "Allotment transfer — Vaishali", "APPROVED"],
-      ]}
-    />
-  );
-}
-
 function OfficersVisual() {
   return (
     <RecordsVisual
       url="jda.gov.in/officers"
       brand="◆ OFFICERS"
       accent="#334155"
-      tabs={["Overview", "Departments", "Zones", "Alerts"]}
+      badge="JDA SYSTEM"
+      tabs={["Overview", "Tasks & VC", "Rooms", "Requisitions"]}
       activeTab={0}
-      kpis={[["10,240", "CITIZENS SERVED"], ["86%", "WITHIN SLA"], ["1,240", "RESOLVED"]]}
+      kpis={[["14", "TASKS DUE"], ["6", "VC MEETINGS"], ["92%", "ON SCHEDULE"]]}
       rows={[
-        ["ZONE A", "Open complaints — water & roads · 132", "OPEN"],
-        ["ZONE B", "Open complaints — sanitation · 87", "OPEN"],
-        ["ZONE C", "Escalated — pending > 15 days · 7", "ESCALATED"],
+        ["MTG-401", "VC Room 2 — Commissioner Review · 11:00", "ACTIVE"],
+        ["REQ-208", "Allotment & Life Certificate batch", "IN REVIEW"],
+        ["TSK-914", "Zone C road inspection follow-up", "OPEN"],
       ]}
     />
   );
@@ -199,45 +198,24 @@ function RimsVisual() {
   return (
     <RecordsVisual
       url="rims.jda.gov.in/records"
-      brand="◆ RIMS"
+      brand="◆ RIMS & OPS"
       accent="#9A3412"
-      tabs={["Search", "Records", "Documents", "Approvals"]}
+      badge="JDA SYSTEM"
+      tabs={["RIMS", "Scheme", "Guards", "Audit"]}
       activeTab={0}
       rows={[
-        ["REC-8841", "Infrastructure register — 2024", "APPROVED"],
-        ["REC-8820", "Asset transfer — water dept.", "PENDING"],
-        ["REC-8799", "Property file #2214 — updated", "IN REVIEW"],
-        ["REC-8763", "Scheme records — Zone C", "APPROVED"],
+        ["REC-8841", "Infrastructure register — Zone C", "APPROVED"],
+        ["TRF-1088", "Scheme allotment transfer — Zone A → C", "IN REVIEW"],
+        ["GRD-104", "Guard Attendance — JDA HQ Block A", "ACTIVE"],
       ]}
     />
   );
 }
-
-function TreeGuardVisual() {
-  return (
-    <RecordsVisual
-      url="jda.gov.in/tree-guard"
-      brand="◆ TREE GUARD"
-      accent="#15803D"
-      tabs={["Requests", "Approvals", "Installation", "Map"]}
-      activeTab={0}
-      kpis={[["54", "OPEN"], ["210", "INSTALLED"], ["12", "IN ROUTE"]]}
-      rows={[
-        ["TG-0731", "Neem — C-Scheme, near school gate", "APPROVED"],
-        ["TG-0724", "Peepal — Jawahar Nagar park", "IN PROGRESS"],
-        ["TG-0718", "Banyan — Station Rd", "PENDING"],
-        ["TG-0709", "Neem — GT Central park", "INSTALLED"],
-      ]}
-    />
-  );
-}
-
-/* ---------- GIS infrastructure map ---------- */
 
 function GisVisual() {
   return (
     <div className="visual visual--gis">
-      <BrowserChrome url="gis.rajasthan.gov.in/map" />
+      <BrowserChrome url="gis.rajasthan.gov.in/map" badge="JDA SYSTEM" />
       <div className="gis">
         <div className="gis__map">
           <svg viewBox="0 0 640 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -287,8 +265,6 @@ function GisVisual() {
     </div>
   );
 }
-
-/* ---------- JDA mobile app (two phones) ---------- */
 
 function JdaMobileVisual() {
   return (
@@ -348,12 +324,10 @@ function JdaMobileVisual() {
   );
 }
 
-/* ---------- TreeGo (geo-tagged plantation map + records) ---------- */
-
 function TreeGoVisual() {
   return (
     <div className="visual visual--treego">
-      <BrowserChrome url="treego.gov.in/sites" />
+      <BrowserChrome url="treego.gov.in/sites" badge="JDA SYSTEM" />
       <div className="treego">
         <div className="treego__map">
           <svg viewBox="0 0 640 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -366,7 +340,7 @@ function TreeGoVisual() {
             <circle className="treego__tree" cx="380" cy="95" r="7" />
             <circle className="treego__tree" cx="560" cy="55" r="7" />
           </svg>
-          <span className="treego__count">3,412 PLANTED THIS YEAR</span>
+          <span className="treego__count">GEO-TAGGED PLANTATION</span>
         </div>
         <div className="treego__rows">
           {[
@@ -387,15 +361,13 @@ function TreeGoVisual() {
   );
 }
 
-/* ---------- eKYC verification panel ---------- */
-
 function EkycVisual() {
   return (
     <div className="visual visual--ekyc">
-      <BrowserChrome url="ekyc.jda.gov.in/verify" />
+      <BrowserChrome url="ekyc.jda.gov.in/verify" badge="JDA SYSTEM" />
       <div className="ekyc">
         <div className="ekyc__doc">
-          <span className="ekyc__doc-label">DOCUMENT</span>
+          <span className="ekyc__doc-label">OFFICIAL VERIFICATION</span>
           <div className="ekyc__doc-card">
             <b>RITESH KUMAR</b>
             <span>ID •••• 4821</span>
@@ -406,7 +378,7 @@ function EkycVisual() {
           {[
             ["DOCUMENT FORMAT", "VALID"],
             ["HOLDER MATCH", "PASSED"],
-            ["DUPLICATE CHECK", "CLEAR"],
+            ["AUDIT LOG", "RECORDED"],
           ].map(([label, value]) => (
             <div className="ekyc__check" key={label}>
               <span>{label}</span>
@@ -422,20 +394,264 @@ function EkycVisual() {
   );
 }
 
+function BikieVisual() {
+  return (
+    <div className="visual visual--dark-app">
+      <BrowserChrome url="github.com/RiteshKumarNitk/bikie" badge="MONOREPO · FLUTTER + NEXT" dark />
+      <div className="gh-bikie">
+        <div className="gh-bikie__top">
+          <div>
+            <span className="gh-badge gh-badge--orange">TURBOREPO · 610+ TESTS</span>
+            <h4>BIKIE RIDE ROOM &amp; RENTALS</h4>
+            <p>Next.js 16 Web · Flutter 12.0.8 Mobile · Service Provider Portal</p>
+          </div>
+          <span className="gh-bikie__sos">SOS SYSTEM · STAGED</span>
+        </div>
+        <div className="gh-bikie__grid">
+          {[
+            ["BIKE MARKETPLACE", "Web + Flutter Booking", "VERIFIED"],
+            ["RIDE ROOMS", "Group Rides & Live Chat", "COMMUNITY"],
+            ["SOS EMERGENCY", "Multi-Channel Alert Flow", "SAFETY"],
+          ].map(([title, desc, tag]) => (
+            <div className="gh-bikie__card" key={title}>
+              <span className="gh-bikie__tag">{tag}</span>
+              <b>{title}</b>
+              <em>{desc}</em>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FabriqVisual() {
+  return (
+    <RecordsVisual
+      url="github.com/RiteshKumarNitk/FabriQ"
+      brand="◆ FABRIQ ERP"
+      accent="#7C3AED"
+      badge="MONOREPO · 42 PAGES"
+      tabs={["PR / PO", "GRN", "4-Pt QC", "Cutting", "Ledger"]}
+      activeTab={3}
+      kpis={[["42 PAGES", "NEXT.JS + NESTJS"], ["15 ENTITIES", "ADMIN CRUD"], ["TENANT", "ISOLATED"]]}
+      rows={[
+        ["GRN-904", "4-Point Fabric Inspection → Warehouse Stock", "APPROVED"],
+        ["CUT-412", "SVG Marker Canvas → Lay Plan & Cut Order", "IN PROGRESS"],
+        ["LED-119", "Roll Consumption & Waste Reconciliation", "ACTIVE"],
+      ]}
+    />
+  );
+}
+
+function RiseMoveVisual() {
+  return (
+    <div className="visual visual--dark-app">
+      <BrowserChrome url="github.com/RiteshKumarNitk/rise-and-move" badge="ANDROID · JAVA" dark />
+      <div className="gh-bikie">
+        <div className="gh-bikie__top">
+          <div>
+            <span className="gh-badge gh-badge--orange">CAMERA-TRACKED ALARM</span>
+            <h4>06:00 AM — CHALLENGE ACTIVE</h4>
+            <p>Alarm keeps ringing until camera verifies exercise goal</p>
+          </div>
+          <span className="gh-bikie__sos">EXACT ALARM</span>
+        </div>
+        <div className="gh-bikie__grid">
+          {[
+            ["MOVEMENT / REPS", "Camera-Verified Progress", "SAVED LIVE"],
+            ["YOGA HOLD", "Whole Seconds Tracked", "IN PROGRESS"],
+            ["GUIDED BREATHING", "Lock-Safe Alarm Loop", "ACTIVE"],
+          ].map(([title, val, tag]) => (
+            <div className="gh-bikie__card" key={title}>
+              <span className="gh-bikie__tag">{tag}</span>
+              <b>{title}</b>
+              <em>{val}</em>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SnapIdeasVisual() {
+  return (
+    <div className="visual visual--records" style={{ "--visual-accent": "#EC4899" }}>
+      <BrowserChrome url="photo-ideas-api.vercel.app" badge="2★ GITHUB · FLUTTER" />
+      <div className="gh-nivara">
+        <div className="gh-nivara__bar">
+          <strong style={{ color: "#EC4899" }}>SNAPIDEAS · POSE GUIDE</strong>
+          <div className="gh-nivara__pills">
+            <span>FLUTTER APP</span>
+            <span>TYPESCRIPT API</span>
+            <span>SUPABASE</span>
+          </div>
+        </div>
+        <div className="gh-nivara__cards">
+          {[
+            ["Portrait Framing", "Eye-level & natural light", "2★ REPO"],
+            ["Face Filter Ideas", "Categorized shoot prompts", "API LIVE"],
+            ["Creator Quotes", "Social captions & poses", "MOBILE"],
+          ].map(([title, meta, kind]) => (
+            <div className="gh-nivara__card" key={title}>
+              <span className="gh-nivara__kind" style={{ color: "#EC4899" }}>{kind}</span>
+              <b>{title}</b>
+              <strong style={{ fontSize: 12, color: "var(--text-secondary)" }}>{meta}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CrazyGamesVisual() {
+  return (
+    <div className="visual visual--dark-app">
+      <BrowserChrome url="github.com/RiteshKumarNitk/CrazyGames" badge="WEB GAMES" dark />
+      <div className="gh-bikie">
+        <div className="gh-bikie__top">
+          <div>
+            <span className="gh-badge gh-badge--indigo">HTML5 · JAVASCRIPT GAMES</span>
+            <h4>CRAZYGAMES ARCADE</h4>
+            <p>Browser game builds packaged for instant web play</p>
+          </div>
+          <span className="gh-bikie__sos" style={{ background: "rgba(147,51,234,0.25)", color: "#e9d5ff" }}>
+            GAMES
+          </span>
+        </div>
+        <div className="gh-bikie__grid">
+          {[
+            ["ISLANDRUSH", "CrazyGames Bundle", "ARCADE"],
+            ["ISLANDOUTBREAK", "Survival Browser Game", "HTML5 / JS"],
+            ["WEB PACKAGING", "Asset & Level Loop", "PLAYABLE"],
+          ].map(([title, val, tag]) => (
+            <div className="gh-bikie__card" key={title}>
+              <span className="gh-bikie__tag">{tag}</span>
+              <b>{title}</b>
+              <em>{val}</em>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LudoVisual() {
+  return (
+    <div className="visual visual--jda">
+      <div className="phone phone--jda" style={{ borderColor: "rgba(22,163,74,0.28)" }}>
+        <div className="phone__bar">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="jda__phone-head">
+          <span className="jda__phone-brand" style={{ color: "#16A34A" }}>◆ LUDO OFFLINE</span>
+          <span className="jda__phone-id">2–4 PLAYERS</span>
+        </div>
+        <div className="jda__phone-sub">FLUTTER BOARD GAME</div>
+        <div className="jda__phone-title">NO ADS · ZERO INTERNET</div>
+        <div className="jda__list">
+          {[
+            ["PASS & PLAY", "Friends on one device"],
+            ["VS COMPUTER", "Local AI opponents"],
+            ["SMART HINTS", "Legal pawns glow on roll"],
+          ].map(([title, sub]) => (
+            <div className="jda__row" key={title}>
+              <b>{title}</b>
+              <span>{sub}</span>
+            </div>
+          ))}
+        </div>
+        <div className="jda__phone-chip">JUST_AUDIO + PROVIDER</div>
+      </div>
+    </div>
+  );
+}
+
+function PrivateRepoVisual({ id }) {
+  const project = getProject(id);
+  const isGame = project?.category === "games";
+  return (
+    <div className="visual visual--dark-app">
+      <BrowserChrome
+        url={(project?.githubUrl || "github.com/RiteshKumarNitk").replace(/^https?:\/\//, "")}
+        badge={isGame ? "PRIVATE GAME" : "PRIVATE REPO"}
+        dark
+      />
+      <div className="gh-bikie">
+        <div className="gh-bikie__top">
+          <div>
+            <span className="gh-badge gh-badge--indigo">
+              {isGame ? "GAMES CATEGORY · PRIVATE" : "PRIVATE ENGINEERING REPO"}
+            </span>
+            <h4>{project?.title}</h4>
+            <p>{project?.description}</p>
+          </div>
+          <span className="gh-bikie__sos" style={{ background: "rgba(255,255,255,0.1)", color: "#fff" }}>
+            PRIVATE
+          </span>
+        </div>
+        <div className="gh-bikie__grid">
+          {(project?.stack || ["Private Repo"]).slice(0, 3).map((item) => (
+            <div className="gh-bikie__card" key={item}>
+              <span className="gh-bikie__tag">REPOSITORY</span>
+              <b>{item}</b>
+              <em>Walkthrough on request</em>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function GenericRepoVisual({ id }) {
+  const project = getProject(id);
+  return (
+    <RecordsVisual
+      url={(project?.liveUrl || project?.githubUrl || "github.com/RiteshKumarNitk").replace(/^https?:\/\//, "")}
+      brand={`◆ ${project?.title || "PROJECT"}`}
+      accent={project?.accent || "#4F46E5"}
+      badge={project?.visibility === "private" ? "PRIVATE REPO" : "GITHUB PROJECT"}
+      tabs={(project?.stack || ["Overview", "Features", "Stack"]).slice(0, 4)}
+      activeTab={0}
+      rows={(project?.features || []).slice(0, 3).map((f) => [f.n, `${f.title} — ${f.line}`, "SHIPPED"])}
+    />
+  );
+}
+
 const VISUALS = {
   samadhan: SamadhanVisual,
   "jda-mobile": JdaMobileVisual,
-  fims: FimsVisual,
   gis: GisVisual,
-  scheme: SchemeVisual,
-  treego: TreeGoVisual,
-  ekyc: EkycVisual,
+  fims: FimsVisual,
   officers: OfficersVisual,
+  ekyc: EkycVisual,
+  treego: TreeGoVisual,
   rims: RimsVisual,
-  treeguard: TreeGuardVisual,
+  bikie: BikieVisual,
+  fabriq: FabriqVisual,
+  "rise-and-move": RiseMoveVisual,
+  snapideas: SnapIdeasVisual,
+  crazygames: CrazyGamesVisual,
+  "ludo-flutter": LudoVisual,
+  "fingertips-game": PrivateRepoVisual,
+  "itacademy-system": PrivateRepoVisual,
+  iptl: PrivateRepoVisual,
+  ankur: PrivateRepoVisual,
+  "chrome-extensions": PrivateRepoVisual,
 };
 
 export default function ProjectVisual({ id }) {
-  const Visual = VISUALS[id] || RecordsVisual;
-  return <Visual />;
+  const project = getProject(id);
+  if (project?.screenshot) {
+    return <ScreenshotVisual project={project} />;
+  }
+  const Visual = VISUALS[id];
+  if (Visual) return <Visual id={id} />;
+  return <GenericRepoVisual id={id} />;
 }
