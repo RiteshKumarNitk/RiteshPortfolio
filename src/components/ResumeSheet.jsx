@@ -18,6 +18,13 @@ export default function ResumeSheet({ onClose }) {
           BACK TO PORTFOLIO
         </button>
         <div className="cs-nav__actions">
+          <a
+            href="/Ritesh_Kumar_Resume.pdf"
+            download="Ritesh_Kumar_Resume.pdf"
+            className="cs-pill"
+          >
+            DOWNLOAD PDF ↓
+          </a>
           <button
             type="button"
             className="cs-nav__share"

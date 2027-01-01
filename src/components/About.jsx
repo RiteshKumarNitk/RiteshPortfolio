@@ -78,6 +78,15 @@ export default function About() {
             </div>
             <span className="about__exp-period">APR 2022 – PRESENT · PROJECTS FOR JDA</span>
           </div>
+          <div className="about__exp-links">
+            <a
+              href="/Ritesh_Kumar_Resume.pdf"
+              download="Ritesh_Kumar_Resume.pdf"
+              className="text-link"
+            >
+              DOWNLOAD RESUME PDF ↓
+            </a>
+          </div>
           <ul className="about__exp-list">
             {EXPERIENCE_POINTS.map((point) => (
               <li key={point}>{point}</li>

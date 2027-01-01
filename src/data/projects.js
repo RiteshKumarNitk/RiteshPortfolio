@@ -1214,42 +1214,55 @@ export const projects = [
   {
     id: "fingertips-game",
     index: "23",
-    title: "FINGERTIPS GAME",
-    type: "Game · Private Repo",
+    title: "FINGER CHOOSER (TAPPY)",
+    type: "Party Game · Flutter Offline",
     category: "games",
     source: "github",
     visibility: "private",
     year: "2026",
     featured: false,
-    accent: "#E11D48",
-    stack: ["Private Repo", "Game Project"],
+    accent: "#5A2BE0",
+    stack: ["Flutter", "Dart 3.9", "Riverpod", "CustomPainter", "Offline"],
     githubUrl: "https://github.com/RiteshKumarNitk/FingerTipsGame",
-    tagline: "INTERACTIVE GAME PROJECT (PRIVATE REPO).",
+    tagline: "OFFLINE MULTI-TOUCH PARTY GAME WITH TAPPY.",
     description:
-      "A private game development repository (`FingerTipsGame`) under `RiteshKumarNitk` focused on fast, touch/reflex-driven gameplay.",
+      "100% offline multi-touch party app (`finger_chooser`) for Android & iOS — up to 10 fingers on screen for Finger Chooser + Dare, Team Splitter (2–4 teams), Last Man Standing, and Secret Impostor.",
     whyBuilt:
-      "Created as an interactive game build outside public open-source repos.",
+      "Group party games often force internet logins, ad breaks, or messy turn-taking. Finger Chooser lets friends drop fingers onto one screen for instant, offline roulettes, team splits, and social deduction.",
     howItWorks:
-      "Private repository hosted at `github.com/RiteshKumarNitk/FingerTipsGame` — full source and technical breakdown available on request.",
+      "A `Listener` feeds raw multi-touch pointer events into `TouchTracker` (`ChangeNotifier`) bound to `CustomPainter(repaint: ...)`, updating ripples and countdown rings at 60fps without rebuilding widgets (`setState` never runs on the hot path). One `Ticker` drives animations, `ShuffleQueue` deals 72 built-in + custom prompts, and synthesized WAV effects (`tick`, `drumroll`, `fanfare`, `buzzer`, `heartbeat`) play via `audioplayers`.",
     overview:
-      "Private game repository catalogued under the Games category (`github.com/RiteshKumarNitk/FingerTipsGame`).",
+      "Flutter 3.35+ / Dart 3.9 offline party app featuring a custom 'cartoon sticker' design system (`LilitaOne` + `Nunito`, `#2A0F5C` ink strokes), generated `Tappy` SVG mascot moods, and release builds that strip `INTERNET` permission completely.",
     problem:
-      "Kept in a private GitHub repository for proprietary/in-development game assets and logic.",
+      "Standard Flutter widget rebuilds lag under 10 simultaneous moving fingers, while ad-heavy party apps disrupt quick tabletop rounds.",
     system:
-      "Private GitHub repository (`RiteshKumarNitk/FingerTipsGame`).",
+      "Flutter + Riverpod (`flutter_riverpod`) + `TouchTracker` (`CustomPainter`) + `Ticker` state machine (`idle → waiting → countingDown → selecting → result`) + `SharedPreferences` custom prompts.",
+    contributions: [
+      "Built zero-rebuild multi-touch canvas (`TouchTracker` + `CustomPainter(repaint: ...)`) handling up to 10 simultaneous fingers at smooth frame times.",
+      "Implemented 4 complete game modes (`Finger Chooser + Dare`, `Team Splitter`, `Last Man Standing`, `Secret Impostor`) plus `ShuffleQueue` non-repeating prompt dealer.",
+      "Synthesized 5 offline WAV sound effects (`tool/generate_sounds.dart`), generated SVG mascot assets (`Tappy`), and stripped `INTERNET` permission from release Android builds.",
+    ],
     features: [
       {
         n: "01",
-        title: "PRIVATE GAME CODEBASE",
-        line: "Walkthrough available on request.",
-        desc: "Listed in the Games collection; live demo or code walkthrough available during interviews.",
+        title: "4 MULTI-TOUCH PARTY MODES",
+        line: "Chooser, Teams, Last Man & Impostor.",
+        desc: "Roulette + Truth/Dare wheel, balanced 2–4 team splitter, lift-disqualification elimination, and pass-around Secret Impostor.",
+      },
+      {
+        n: "02",
+        title: "ZERO-NETWORK OFFLINE BUILD",
+        line: "Bundled fonts, SVGs & WAV audio.",
+        desc: "Zero analytics, ads, or network calls — with `INTERNET` removed in `android/app/src/release/AndroidManifest.xml`.",
       },
     ],
     tech: [
-      { group: "VISIBILITY", items: "PRIVATE GITHUB REPOSITORY" },
+      { group: "MOBILE", items: "FLUTTER · DART 3.9 · FLUTTER_RIVERPOD · CUSTOMPAINTER" },
+      { group: "AUDIO & ASSETS", items: "AUDIOPLAYERS · WAKELOCK_PLUS · SYNTHESIZED WAVS" },
+      { group: "STORAGE & QA", items: "SHARED_PREFERENCES · VISUAL QA GOLDEN TESTS" },
     ],
     outcome:
-      "Private game project available for live walkthrough upon request.",
+      "Complete offline multi-touch Flutter party game (`v1.2.0+3`) with golden visual QA coverage; source in private repo.",
   },
 
   /* ---------- Remaining Enterprise JDA & Private GitHub Projects ---------- */
@@ -1534,42 +1547,54 @@ export const projects = [
   {
     id: "itacademy-system",
     index: "30",
-    title: "ITACADEMY SYSTEM",
-    type: "Education · Private Repo",
+    title: "HEXA IT ACADEMY",
+    type: "Desktop Exam Suite · Python",
     category: "web-saas",
     source: "github",
     visibility: "private",
     year: "2026",
     featured: false,
     accent: "#0369A1",
-    stack: ["Private Repo", "Institute Management"],
+    stack: ["Python", "Tkinter", "pywin32 COM", "python-docx", "openpyxl", "PyInstaller"],
     githubUrl: "https://github.com/RiteshKumarNitk/ITAcademy_System",
-    tagline: "ACADEMY OPERATIONS PLATFORM (PRIVATE REPO).",
+    tagline: "WINDOWS SINGLE-EXE WORD & EXCEL EXAM SUITE.",
     description:
-      "Private software system (`ITAcademy_System`) built to manage IT academy workflows and operations.",
+      "Single-executable Windows desktop practical exam & auto-grading platform (`HexaITAcademy.exe`) for MS Word and Excel assessments, supporting multi-session RDP labs and admin test management.",
     whyBuilt:
-      "Built as a dedicated private software solution for training academy management.",
+      "Computer training institutes conducting practical MS Word and Excel exams needed automated grading, anti-tamper student isolation, and one-file Windows deployment instead of separate fragile scripts and manual paper checking.",
     howItWorks:
-      "Hosted in a private GitHub repository (`RiteshKumarNitk/ITAcademy_System`) — live walkthrough available upon request.",
+      "Packaged via PyInstaller (`HexaITAcademy.exe`), the Tkinter Test Library launches Word & Excel assessments in isolated child processes (`--module word` / `--module excel`) so Microsoft Office COM instances stay separate. Students use an always-on-top floating timer + task toolbar while `python-docx`, `openpyxl`, and `pywin32` grade formatting/formulas; `ADMIN LOGIN` unlocks test catalog management, combined results, and multi-test activation.",
     overview:
-      "Private repository (`ITAcademy_System`) under `RiteshKumarNitk`.",
+      "Python Windows desktop suite (`dashboard.py`, `word_test`, `excel_test`, `multi_test_catalog.py`, `admin_auth.py`, `shared_student_session.py`) designed for single-EXE lab and RDP multi-session deployments.",
     problem:
-      "Kept private for client/institutional codebase protection.",
+      "Shared Office COM state crashed multi-test runs, and manual grading of Word/Excel formatting tasks consumed instructor hours.",
     system:
-      "Private GitHub repository (`RiteshKumarNitk/ITAcademy_System`).",
+      "Python + Tkinter UI + PyInstaller `--onefile` self-relaunching sub-processes + `pywin32` Office COM + `python-docx` / `openpyxl` / `lxml` grading + `%LOCALAPPDATA%` isolation.",
+    contributions: [
+      "Engineered PyInstaller single-EXE architecture (`HexaITAcademy.exe`) that re-launches itself with `--module word` / `--module excel` to isolate Microsoft Office COM instances.",
+      "Built single-window Test Library + role-gated `ADMIN LOGIN` tabs (Word/Excel Management, Combined Results, Multi-Test Activation & Payment Requests).",
+      "Implemented combined floating always-on-top Word timer + task instruction toolbar and automated student attempt history.",
+    ],
     features: [
       {
         n: "01",
-        title: "PRIVATE REPOSITORY",
-        line: "Demo available on request.",
-        desc: "Full architecture and code walkthrough available during technical discussions.",
+        title: "ISOLATED WORD & EXCEL ENGINES",
+        line: "Automated Office COM practical grading.",
+        desc: "Grades real MS Word & Excel formatting and formulas via `pywin32`, `python-docx`, and `openpyxl`.",
+      },
+      {
+        n: "02",
+        title: "SINGLE-WINDOW ADMIN & LAB MODE",
+        line: "RDP-ready student & admin workflows.",
+        desc: "Token-gated admin tabs, shared student session isolation, and `%LOCALAPPDATA%` storage per lab machine.",
       },
     ],
     tech: [
-      { group: "VISIBILITY", items: "PRIVATE GITHUB REPOSITORY" },
+      { group: "DESKTOP & OFFICE", items: "PYTHON · TKINTER · PYWIN32 COM · PYTHON-DOCX · OPENPYXL" },
+      { group: "PACKAGING", items: "PYINSTALLER SINGLE-EXE · WINDOWS RDP MULTI-SESSION" },
     ],
     outcome:
-      "Catalogued in the archive with direct reference for technical walkthroughs.",
+      "Packaged Windows desktop assessment suite with QA regression checks (`RUN_QA_CHECKS.bat`) and Hindi/English lab documentation.",
   },
   {
     id: "iptl",
@@ -1716,6 +1741,7 @@ export const projects = [
     year: "2026",
     featured: false,
     accent: "#15803D",
+    screenshot: "/projects/ankur.png",
     stack: ["Flutter", "Dart", "Android TV", "Offline-First", "English & Hindi"],
     githubUrl: "https://github.com/RiteshKumarNitk/Ankur",
     liveUrl: "https://iptl-ashen.vercel.app/apps/ankur",
@@ -1762,42 +1788,53 @@ export const projects = [
   {
     id: "chrome-extensions",
     index: "33",
-    title: "CHROME EXTENSIONS",
-    type: "Browser Tools · Private Repo",
+    title: "CHROME EXTENSIONS & SAFEMAILER",
+    type: "Browser Tools · MV3 & Node",
     category: "web-saas",
     source: "github",
     visibility: "private",
     year: "2026",
     featured: false,
     accent: "#0284C7",
-    stack: ["Chrome Extensions", "Private Repo", "JavaScript"],
+    stack: ["Chrome MV3", "JavaScript", "Express 4", "Nodemailer", "CSV Parse"],
     githubUrl: "https://github.com/RiteshKumarNitk/Chrome_Extentions",
-    tagline: "BROWSER PRODUCTIVITY EXTENSIONS (PRIVATE REPO).",
+    tagline: "MANIFEST V3 EXTENSIONS & LOCAL MAILER SUITE.",
     description:
-      "Private repository (`Chrome_Extentions`) containing custom Chrome browser extensions built by Ritesh Kumar.",
+      "Suite of Manifest V3 Chrome browser extensions (`Mapsscraper Clean`, `Justdial Scraper Pro+ v4.0`) paired with `SafeMailer` — a local Express + Nodemailer CSV bulk email runner.",
     whyBuilt:
-      "Created to automate browser workflows and add custom productivity tooling directly inside Chrome.",
+      "Small research and outreach teams often rely on paid cloud scrapers and SaaS mailers that lock CSV data behind subscriptions. This toolkit keeps browser data extraction and SMTP outreach running locally.",
     howItWorks:
-      "Maintained in a private GitHub repository (`RiteshKumarNitk/Chrome_Extentions`) — walkthrough and extension demos available on request.",
+      "MV3 service workers (`background.js`) and DOM content scripts (`content.js`) extract structured research listings directly inside Chrome using `scripting`, `storage`, and `downloads` APIs, exporting CSVs that feed into the `SafeMailer` Node/Express + `csv-parse` + `Multer` + `Nodemailer` server.",
     overview:
-      "Private Chrome Extensions repository (`Chrome_Extentions`) under `RiteshKumarNitk`.",
+      "Combines Manifest V3 Chrome extensions (`CleanVersion`, `JustdialScraper`) with a standalone local Express + Nodemailer utility (`SafeMailer`).",
     problem:
-      "Kept private while active browser extensions are maintained and tested.",
+      "Cloud outreach tools impose recurring per-seat limits and expose local research spreadsheets to third-party servers.",
     system:
-      "Private GitHub repository (`RiteshKumarNitk/Chrome_Extentions`).",
+      "Chrome Extension Manifest V3 (`service_worker`, `content_scripts`, `activeTab`, `scripting`, `downloads`) + Node.js Express 4 (`csv-parse`, `multer`, `nodemailer`).",
+    contributions: [
+      "Built Manifest V3 Chrome extensions (`background.js` service workers, injected DOM scripts, popup controls, and local CSV downloads).",
+      "Engineered `SafeMailer` local bulk mailer (`Express 4`, `csv-parse`, `Multer`, `Nodemailer`) reading CSV recipient lists cleanly from local disk.",
+    ],
     features: [
       {
         n: "01",
-        title: "PRIVATE EXTENSION SUITE",
-        line: "Demo available on request.",
-        desc: "Custom Chrome extension work available for live walkthrough.",
+        title: "MANIFEST V3 RESEARCH EXTENSIONS",
+        line: "Local Chrome DOM extraction.",
+        desc: "Popup-controlled MV3 extensions (`Mapsscraper Clean` & `JD Scraper Pro+`) with local storage and download exports.",
+      },
+      {
+        n: "02",
+        title: "SAFEMAILER NODE UTILITY",
+        line: "Local Express + Nodemailer CSV runner.",
+        desc: "Parses recipient CSVs via `csv-parse` and dispatches mail via `Nodemailer` from a local Node server.",
       },
     ],
     tech: [
-      { group: "VISIBILITY", items: "PRIVATE GITHUB REPOSITORY" },
+      { group: "EXTENSIONS", items: "CHROME MANIFEST V3 · SERVICE WORKERS · CONTENT SCRIPTS" },
+      { group: "COMPANION SERVER", items: "NODE.JS · EXPRESS 4 · NODEMAILER · CSV-PARSE · MULTER" },
     ],
     outcome:
-      "Available for live browser demonstration upon request.",
+      "Complete local browser automation and CSV outreach toolkit maintained in a private repository.",
   },
 ];
 

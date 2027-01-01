@@ -3140,6 +3140,10 @@ html.cursor-ready .cursor {
   color: var(--accent-dark);
 }
 
+.about__exp-links {
+  margin-bottom: 24px;
+}
+
 .about__exp-list {
   list-style: none;
   display: grid;
@@ -4067,6 +4071,13 @@ html.cursor-ready .cursor {
 }
 
 @media print {
+  @page {
+    margin: 0.45in;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
   .resume-page__nav,
   .progress-bar,
   .cursor {
@@ -4075,6 +4086,7 @@ html.cursor-ready .cursor {
   .resume-page {
     background: #fff;
     padding: 0;
+    min-height: auto;
   }
   .resume-sheet {
     margin: 0;
@@ -4082,6 +4094,28 @@ html.cursor-ready .cursor {
     box-shadow: none;
     padding: 0;
     max-width: 100%;
+  }
+  .resume-sheet__head {
+    padding-bottom: 14px;
+  }
+  .resume-sheet__sec {
+    margin-top: 16px;
+  }
+  .resume-sheet__sec h2 {
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+  }
+  .resume-sheet__sec p,
+  .resume-sheet__list {
+    font-size: 13px;
+    line-height: 1.48;
+  }
+  .resume-sheet__skills {
+    gap: 4px;
+  }
+  .resume-sheet__list {
+    gap: 4px;
+    margin-bottom: 6px;
   }
 }
 

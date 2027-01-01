@@ -79,8 +79,15 @@ export default function Contact({ onOpenResume }) {
             </a>
           </div>
           <div className="contact__socials">
+            <a
+              href="/Ritesh_Kumar_Resume.pdf"
+              download="Ritesh_Kumar_Resume.pdf"
+              className="contact__social"
+            >
+              DOWNLOAD RESUME ↓
+            </a>
             <button type="button" className="contact__social" onClick={onOpenResume}>
-              RESUME / PDF ↗
+              VIEW RESUME ↗
             </button>
             <a
               href="https://www.linkedin.com/in/ritesh-kumar-nitk"
